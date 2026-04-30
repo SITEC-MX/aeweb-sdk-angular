@@ -1,0 +1,39 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm"
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "aeweb": {
+      "projectType": "library",
+      "root": "projects/aeweb",
+      "sourceRoot": "projects/aeweb/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "options": {
+            "project": "projects/aeweb/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/aeweb/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/aeweb/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/aeweb/tsconfig.spec.json"
+          }
+        }
+      }
+    }
+  }
+}
