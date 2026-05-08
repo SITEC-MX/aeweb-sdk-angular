@@ -212,6 +212,24 @@ import { rbUnidadesDesplazadas } from "./model/rbUnidadesDesplazadas";
 
 export const AEWEB_CONFIG = new InjectionToken<AEWebConfig>("AEWEB_CONFIG");
 
+export const AEWebEstado = 
+{
+    OK: 1,                                          // Éxito al llamar la consulta
+    NO_INICIALIZADO: 0,
+    LLAMADA_NO_VALIDA: -1,                          // Error 404. La llamada solicitada no es válida.
+    ERROR_BDD: -2,                                  // Error al conectar con el servidor de base de datos.
+    TOKEN_NO_VALIDO: -3,                            // El token proporcionado no es válido
+    SIN_SESION: -4,                                 // La sesión no está iniciada
+    INCONSISTENCIA_INTERNA: -5,                     // Algo extraño pasó... Se recibió una respuesta no esperada en el funcionamiento interno de la llamada [Ver parámetro: debug]
+
+    TOKEN_BLOQUEADO: -100,                          // El token está bloqueado
+
+    PARAMETROS_INCORRECTOS: 2,                      // La llamada esperaba parámetros no recibidos [ver parámetro: parametro]
+    SIN_PRIVILEGIOS: 3,                             // El usuario no cuenta con los privilegios necesarios para realizar la llamada
+
+    EN_MANTENIMIENTO: 900                           // La llamada no puede ser procesada porque el sistema se encuentra en mantenimiento
+} as const;
+
 @Injectable({ providedIn: 'root' })
 export class AEWebService 
 {

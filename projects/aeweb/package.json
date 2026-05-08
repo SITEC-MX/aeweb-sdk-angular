@@ -1,6 +1,6 @@
 {
   "name": "@sitec/aeweb",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "SDK para Angular del Administrador de Empresas Web",
   "repository": {
     "type": "git",
