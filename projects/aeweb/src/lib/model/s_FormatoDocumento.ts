@@ -32,4 +32,8 @@ export interface s_FormatoDocumento
    piepagina?:string;
 
    piepagina_altura?:number;
+
+   pieparcial?:string;
+
+   pieparcial_altura?:number;
 }

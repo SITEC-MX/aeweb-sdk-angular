@@ -10,7 +10,9 @@ import { Observable } from "rxjs";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
 
 import { AEWebConfig } from "./model/AEWebConfig";
+import { CambiarContrasena } from "./model/CambiarContrasena";
 import { CredencialesLogin } from "./model/CredencialesLogin";
+import { ProporcionarFotografiaPerfil } from "./model/ProporcionarFotografiaPerfil";
 import { ProporcionarTFA } from "./model/ProporcionarTFA";
 import { RespuestaAceptarTraspaso } from "./model/RespuestaAceptarTraspaso";
 import { RespuestaAlmacenElemento } from "./model/RespuestaAlmacenElemento";
@@ -21,6 +23,7 @@ import { RespuestaAppConfiguracion } from "./model/RespuestaAppConfiguracion";
 import { RespuestaAppLogin } from "./model/RespuestaAppLogin";
 import { RespuestaBase } from "./model/RespuestaBase";
 import { RespuestaCPs } from "./model/RespuestaCPs";
+import { RespuestaCambioFotografiaPerfil } from "./model/RespuestaCambioFotografiaPerfil";
 import { RespuestaCampoAdicionalElemento } from "./model/RespuestaCampoAdicionalElemento";
 import { RespuestaCamposAdicionalesModulo } from "./model/RespuestaCamposAdicionalesModulo";
 import { RespuestaCartaPorteElemento } from "./model/RespuestaCartaPorteElemento";
@@ -73,6 +76,7 @@ import { RespuestaHabilitarTFA } from "./model/RespuestaHabilitarTFA";
 import { RespuestaHerramientaDocumentosConPresentacion } from "./model/RespuestaHerramientaDocumentosConPresentacion";
 import { RespuestaHerramientaListaDePrecios } from "./model/RespuestaHerramientaListaDePrecios";
 import { RespuestaHerramientaPrecios } from "./model/RespuestaHerramientaPrecios";
+import { RespuestaHistorialesModulo } from "./model/RespuestaHistorialesModulo";
 import { RespuestaHreflangElemento } from "./model/RespuestaHreflangElemento";
 import { RespuestaHreflangsModulo } from "./model/RespuestaHreflangsModulo";
 import { RespuestaIdiomaElemento } from "./model/RespuestaIdiomaElemento";
@@ -411,6 +415,9 @@ export class AEWebService
     public GET_SesionTfagenerar(variables?:nd_uEmpresa|null, querystrings?:null):Observable<RespuestaHabilitarTFA>{ const url = "{empresa}/sesion/tfa-generar"; return this.API_CALL<RespuestaHabilitarTFA>("GET", url, variables, querystrings); }
     public POST_SesionTfahabilitar(variables?:nd_uEmpresa|null, querystrings?:null, body?:ProporcionarTFA|null):Observable<RespuestaBase>{ const url = "{empresa}/sesion/tfa-habilitar"; return this.API_CALL<RespuestaBase>("POST", url, variables, querystrings, body); }
     public POST_SesionDesbloquear(variables?:nd_uEmpresa|null, querystrings?:null, body?:ProporcionarTFA|null):Observable<RespuestaBase>{ const url = "{empresa}/sesion/desbloquear"; return this.API_CALL<RespuestaBase>("POST", url, variables, querystrings, body); }
+    public POST_SesionCambiarcontrasena(variables?:nd_uEmpresa|null, querystrings?:null, body?:CambiarContrasena|null):Observable<RespuestaBase>{ const url = "{empresa}/sesion/cambiar-contrasena"; return this.API_CALL<RespuestaBase>("POST", url, variables, querystrings, body); }
+    public PATCH_PerfilFotografia(variables?:nd_uEmpresa|null, querystrings?:null, body?:ProporcionarFotografiaPerfil|null):Observable<RespuestaCambioFotografiaPerfil>{ const url = "{empresa}/perfil/fotografia"; return this.API_CALL<RespuestaCambioFotografiaPerfil>("PATCH", url, variables, querystrings, body); }
+    public GET_PerfilHistorial(variables?:nd_uEmpresa|null, querystrings?:null):Observable<RespuestaHistorialesModulo>{ const url = "{empresa}/perfil/historial"; return this.API_CALL<RespuestaHistorialesModulo>("GET", url, variables, querystrings); }
     public GET_CfdiUsocfdis(variables?:nd_uEmpresa|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaUsosCFDIModulo>{ const url = "{empresa}/cfdi/usocfdis"; return this.API_CALL<RespuestaUsosCFDIModulo>("GET", url, variables, querystrings); }
     public GET_CfdiExportaciones(variables?:nd_uEmpresa|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaExportacionesCFDIModulo>{ const url = "{empresa}/cfdi/exportaciones"; return this.API_CALL<RespuestaExportacionesCFDIModulo>("GET", url, variables, querystrings); }
     public GET_CfdiObjetoimpuestos(variables?:nd_uEmpresa|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaObjetosImpuestoCFDIModulo>{ const url = "{empresa}/cfdi/objetoimpuestos"; return this.API_CALL<RespuestaObjetosImpuestoCFDIModulo>("GET", url, variables, querystrings); }
@@ -503,7 +510,7 @@ export class AEWebService
     public DELETE_InventarioGrupospresentaciones(variables?:nd_uEmpresaId|null, querystrings?:null, body?:null|null):Observable<RespuestaBase>{ const url = "{empresa}/inventario/grupospresentaciones/{id}"; return this.API_CALL<RespuestaBase>("DELETE", url, variables, querystrings, body); }
     public GET_InventarioGrupospresentacionesPresentaciones(variables?:nd_uEmpresaId|null, querystrings?:null):Observable<RespuestaPresentacionesDeGrupoPresentacion>{ const url = "{empresa}/inventario/grupospresentaciones/{id}/presentaciones"; return this.API_CALL<RespuestaPresentacionesDeGrupoPresentacion>("GET", url, variables, querystrings); }
     public GET_Documentos(variables?:nd_uEmpresa|nd_uEmpresaId|nd_uAleatorioEmpresaId|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaDocumentosModulo|RespuestaDocumentoElemento|RespuestaDocumentoPublico>{ const firma = this.ObtenerFirmaDeVariables(variables); let url:string; switch(firma){case "empresa": url = "{empresa}/documentos"; break; case "empresa-id": url = "{empresa}/documentos/{id}"; break; case "aleatorio-empresa-id": url = "{empresa}/documentos/{id}/{aleatorio}"; break; default: throw new Error("No fue posible determinar la firma del método: 'GET_Documentos'");}  return this.API_CALL<RespuestaDocumentosModulo|RespuestaDocumentoElemento|RespuestaDocumentoPublico>("GET", url, variables, querystrings); }
-    public POST_Documentos(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbDocumento|null):Observable<RespuestaCuentaElemento>{ const url = "{empresa}/documentos"; return this.API_CALL<RespuestaCuentaElemento>("POST", url, variables, querystrings, body); }
+    public POST_Documentos(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbDocumento|null):Observable<RespuestaDocumentoElemento>{ const url = "{empresa}/documentos"; return this.API_CALL<RespuestaDocumentoElemento>("POST", url, variables, querystrings, body); }
     public PATCH_Documentos(variables?:nd_uEmpresaId|null, querystrings?:null, body?:rbDocumento|null):Observable<RespuestaDocumentoElemento>{ const url = "{empresa}/documentos/{id}"; return this.API_CALL<RespuestaDocumentoElemento>("PATCH", url, variables, querystrings, body); }
     public DELETE_Documentos(variables?:nd_uEmpresaId|null, querystrings?:null, body?:null|null):Observable<RespuestaBase>{ const url = "{empresa}/documentos/{id}"; return this.API_CALL<RespuestaBase>("DELETE", url, variables, querystrings, body); }
     public POST_DocumentosQuery(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbQuery|null):Observable<RespuestaDocumentosModulo>{ const url = "{empresa}/documentos/query"; return this.API_CALL<RespuestaDocumentosModulo>("POST", url, variables, querystrings, body); }
