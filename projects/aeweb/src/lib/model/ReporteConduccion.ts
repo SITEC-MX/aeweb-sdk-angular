@@ -5,30 +5,12 @@
  * NOTA: Este archivo fue generado por una herramienta automatizada. Por favor, no lo modifique manualmente.
  */
 
-import { NodoConduccionDetalle } from "./NodoConduccionDetalle";
+import { FDW } from "./FDW";
+import { s_ReporteConduccion } from "./s_ReporteConduccion";
 
 /**
- * Encapsula la información del reporte de conducción.
+ * Encapsula la información completa de un reporte de conducción.
  */
-export interface ReporteConduccion 
+export interface ReporteConduccion extends FDW, s_ReporteConduccion
 {
-   fecha_reporte?:string;
-
-   hora_inicio?:string;
-
-   hora_fin?:string;
-
-   km_recorridos?:number;
-
-   kmh_promedio?:number;
-
-   kmh_maximo?:number;
-
-   kmh_limite?:number;
-
-   kmh_limite_conteo?:number;
-
-   aleatorio?:string;
-
-   detalles?:NodoConduccionDetalle[];
 }

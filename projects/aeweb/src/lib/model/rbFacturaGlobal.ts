@@ -17,4 +17,8 @@ export interface rbFacturaGlobal
    fecha_facturaglobal?:string|Fecha;
 
    documentos:number[];
+
+   formapago_id:number;
+
+   folio?:string;
 }

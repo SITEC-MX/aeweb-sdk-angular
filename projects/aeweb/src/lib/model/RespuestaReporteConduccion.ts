@@ -6,12 +6,12 @@
  */
 
 import { RespuestaBase } from "./RespuestaBase";
-import { ReporteConduccion } from "./ReporteConduccion";
+import { nd_pResultadoRespuestaReporteConduccion } from "./nd_pResultadoRespuestaReporteConduccion";
 
 /**
  * Encapsula la información de la respuesta del reporte de conducción
  */
 export interface RespuestaReporteConduccion extends RespuestaBase
 {
-   resultado:ReporteConduccion;
+   resultado:nd_pResultadoRespuestaReporteConduccion;
 }
