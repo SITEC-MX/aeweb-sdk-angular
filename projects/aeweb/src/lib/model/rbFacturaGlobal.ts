@@ -12,13 +12,11 @@ import { Fecha } from "./Fecha";
  */
 export interface rbFacturaGlobal 
 {
+   fecha_inicial:string|Fecha;
+
+   fecha_final:string|Fecha;
+
    fecha_emision?:string|Fecha;
 
-   fecha_facturaglobal?:string|Fecha;
-
-   documentos:number[];
-
-   formapago_id:number;
-
-   folio?:string;
+   fecha_facturaglobal:string|Fecha;
 }

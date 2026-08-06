@@ -14,6 +14,8 @@ export interface s_FacturaGlobal
 {
    fecha_emision?:string|Fecha;
 
+   fecha_factura_global?:string|Fecha;
+
    uuid?:string;
 
    /**
@@ -35,4 +37,8 @@ export interface s_FacturaGlobal
     * Total del documento
     */
    total?:number;
+
+   formapago_id?:number;
+
+   folio?:string;
 }

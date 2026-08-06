@@ -5,12 +5,13 @@
  * NOTA: Este archivo fue generado por una herramienta automatizada. Por favor, no lo modifique manualmente.
  */
 
-import { FDW } from "./FDW";
+import { STM } from "./STM";
 import { s_FacturaGlobal } from "./s_FacturaGlobal";
+import { s_FacturaGlobalJoin } from "./s_FacturaGlobalJoin";
 
 /**
  * Encapsula la información completa de una factura global.
  */
-export interface FacturaGlobal extends FDW, s_FacturaGlobal
+export interface FacturaGlobal extends STM, s_FacturaGlobal, s_FacturaGlobalJoin
 {
 }

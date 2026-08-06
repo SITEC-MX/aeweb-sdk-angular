@@ -45,4 +45,6 @@ export interface s_DocumentoJoin
    direccionfacturacion_estado?:string;
 
    direccionfacturacion_pais?:string;
+
+   formapago_cobro_nombre?:string;
 }

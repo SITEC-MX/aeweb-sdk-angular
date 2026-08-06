@@ -7,10 +7,11 @@
 
 import { FDW } from "./FDW";
 import { s_ReporteConduccion } from "./s_ReporteConduccion";
+import { s_ReporteConduccionJoin } from "./s_ReporteConduccionJoin";
 
 /**
  * Encapsula la información completa de un reporte de conducción.
  */
-export interface ReporteConduccion extends FDW, s_ReporteConduccion
+export interface ReporteConduccion extends FDW, s_ReporteConduccion, s_ReporteConduccionJoin
 {
 }

@@ -42,6 +42,7 @@ import { RespuestaComisionPeriodosModulo } from "./model/RespuestaComisionPeriod
 import { RespuestaComprasPorAsociar } from "./model/RespuestaComprasPorAsociar";
 import { RespuestaConfigAutotransportesCFDIModulo } from "./model/RespuestaConfigAutotransportesCFDIModulo";
 import { RespuestaCostoPresentacion } from "./model/RespuestaCostoPresentacion";
+import { RespuestaCrearFacturaGlobal } from "./model/RespuestaCrearFacturaGlobal";
 import { RespuestaCuentaElemento } from "./model/RespuestaCuentaElemento";
 import { RespuestaCuentasModulo } from "./model/RespuestaCuentasModulo";
 import { RespuestaDefinicionExpedienteContactoElemento } from "./model/RespuestaDefinicionExpedienteContactoElemento";
@@ -56,13 +57,16 @@ import { RespuestaDocumentoDetallePublico } from "./model/RespuestaDocumentoDeta
 import { RespuestaDocumentoDuplicar } from "./model/RespuestaDocumentoDuplicar";
 import { RespuestaDocumentoElemento } from "./model/RespuestaDocumentoElemento";
 import { RespuestaDocumentoPublico } from "./model/RespuestaDocumentoPublico";
+import { RespuestaDocumentosCobrados } from "./model/RespuestaDocumentosCobrados";
 import { RespuestaDocumentosModulo } from "./model/RespuestaDocumentosModulo";
 import { RespuestaDocumentosSurtidos } from "./model/RespuestaDocumentosSurtidos";
 import { RespuestaEstadoCFDISAT } from "./model/RespuestaEstadoCFDISAT";
+import { RespuestaEstadoDeCuenta } from "./model/RespuestaEstadoDeCuenta";
 import { RespuestaExistenciasModulo } from "./model/RespuestaExistenciasModulo";
 import { RespuestaExportacionesCFDIModulo } from "./model/RespuestaExportacionesCFDIModulo";
 import { RespuestaExtensionDocumentoPorImprimir } from "./model/RespuestaExtensionDocumentoPorImprimir";
 import { RespuestaFacturaGlobalElemento } from "./model/RespuestaFacturaGlobalElemento";
+import { RespuestaFacturaGlobalVerificacion } from "./model/RespuestaFacturaGlobalVerificacion";
 import { RespuestaFacturaRecibidaElemento } from "./model/RespuestaFacturaRecibidaElemento";
 import { RespuestaFacturasGlobalesModulo } from "./model/RespuestaFacturasGlobalesModulo";
 import { RespuestaFacturasRecibidasModulo } from "./model/RespuestaFacturasRecibidasModulo";
@@ -149,6 +153,7 @@ import { RespuestaVinculadorCFDIValidacion } from "./model/RespuestaVinculadorCF
 import { nd_qAlmacenIdFinGrupoIdInicioMarcaIdPresentacionId } from "./model/nd_qAlmacenIdFinGrupoIdInicioMarcaIdPresentacionId";
 import { nd_qAlmacenIdFinInicioMarcaIdPresentacionId } from "./model/nd_qAlmacenIdFinInicioMarcaIdPresentacionId";
 import { nd_qAlmacenIdMarcaIdPresentacionId } from "./model/nd_qAlmacenIdMarcaIdPresentacionId";
+import { nd_qDiasDeHistorial } from "./model/nd_qDiasDeHistorial";
 import { nd_qDocumentoFolioDocumentoId } from "./model/nd_qDocumentoFolioDocumentoId";
 import { nd_qEsquemaprecioIdGrupopresentacionIdMarcaIdPresentacionId } from "./model/nd_qEsquemaprecioIdGrupopresentacionIdMarcaIdPresentacionId";
 import { nd_qFechaFinFechaInicio } from "./model/nd_qFechaFinFechaInicio";
@@ -158,6 +163,7 @@ import { nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros } fr
 import { nd_uAleatorioEmpresaId } from "./model/nd_uAleatorioEmpresaId";
 import { nd_uAleatorioEmpresaIdOpenpayId } from "./model/nd_uAleatorioEmpresaIdOpenpayId";
 import { nd_uAlmacenIdEmpresaMarcaId } from "./model/nd_uAlmacenIdEmpresaMarcaId";
+import { nd_uClienteIdEmpresa } from "./model/nd_uClienteIdEmpresa";
 import { nd_uCpEmpresa } from "./model/nd_uCpEmpresa";
 import { nd_uEmpresa } from "./model/nd_uEmpresa";
 import { nd_uEmpresaFolio } from "./model/nd_uEmpresaFolio";
@@ -180,9 +186,11 @@ import { rbDocumentoCobro } from "./model/rbDocumentoCobro";
 import { rbDocumentoDetalleEntrada } from "./model/rbDocumentoDetalleEntrada";
 import { rbDocumentoDuplicar } from "./model/rbDocumentoDuplicar";
 import { rbDocumentoVincularFacturaRecibida } from "./model/rbDocumentoVincularFacturaRecibida";
+import { rbDocumentosCobrados } from "./model/rbDocumentosCobrados";
 import { rbDocumentosSurtidos } from "./model/rbDocumentosSurtidos";
 import { rbExtensionDocumentoPorImprimir } from "./model/rbExtensionDocumentoPorImprimir";
 import { rbFacturaGlobal } from "./model/rbFacturaGlobal";
+import { rbFacturaGlobalTimbrar } from "./model/rbFacturaGlobalTimbrar";
 import { rbFacturaRecibida } from "./model/rbFacturaRecibida";
 import { rbFacturaRecibidaImportar } from "./model/rbFacturaRecibidaImportar";
 import { rbFacturaRecibidaPDF } from "./model/rbFacturaRecibidaPDF";
@@ -432,8 +440,11 @@ export class AEWebService
     public PATCH_ContabilidadCuentas(variables?:nd_uEmpresaId|null, querystrings?:null, body?:rbCuenta|null):Observable<RespuestaCuentaElemento>{ const url = "{empresa}/contabilidad/cuentas/{id}"; return this.API_CALL<RespuestaCuentaElemento>("PATCH", url, variables, querystrings, body); }
     public DELETE_ContabilidadCuentas(variables?:nd_uEmpresaId|null, querystrings?:null, body?:null|null):Observable<RespuestaBase>{ const url = "{empresa}/contabilidad/cuentas/{id}"; return this.API_CALL<RespuestaBase>("DELETE", url, variables, querystrings, body); }
     public GET_ContabilidadFacturasglobales(variables?:nd_uEmpresa|nd_uEmpresaId|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaFacturasGlobalesModulo|RespuestaFacturaGlobalElemento>{ const firma = this.ObtenerFirmaDeVariables(variables); let url:string; switch(firma){case "empresa": url = "{empresa}/contabilidad/facturasglobales"; break; case "empresa-id": url = "{empresa}/contabilidad/facturasglobales/{id}"; break; default: throw new Error("No fue posible determinar la firma del método: 'GET_ContabilidadFacturasglobales'");}  return this.API_CALL<RespuestaFacturasGlobalesModulo|RespuestaFacturaGlobalElemento>("GET", url, variables, querystrings); }
-    public POST_ContabilidadFacturasglobales(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbFacturaGlobal|null):Observable<RespuestaFacturaGlobalElemento>{ const url = "{empresa}/contabilidad/facturasglobales"; return this.API_CALL<RespuestaFacturaGlobalElemento>("POST", url, variables, querystrings, body); }
+    public POST_ContabilidadFacturasglobales(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbFacturaGlobal|null):Observable<RespuestaCrearFacturaGlobal>{ const url = "{empresa}/contabilidad/facturasglobales"; return this.API_CALL<RespuestaCrearFacturaGlobal>("POST", url, variables, querystrings, body); }
     public DELETE_ContabilidadFacturasglobales(variables?:nd_uEmpresaId|null, querystrings?:null, body?:null|null):Observable<RespuestaBase>{ const url = "{empresa}/contabilidad/facturasglobales/{id}"; return this.API_CALL<RespuestaBase>("DELETE", url, variables, querystrings, body); }
+    public POST_ContabilidadFacturasglobalesVerificar(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbFacturaGlobal|null):Observable<RespuestaFacturaGlobalVerificacion>{ const url = "{empresa}/contabilidad/facturasglobales/verificar"; return this.API_CALL<RespuestaFacturaGlobalVerificacion>("POST", url, variables, querystrings, body); }
+    public PATCH_ContabilidadFacturasglobalesTimbrar(variables?:nd_uEmpresaId|null, querystrings?:null, body?:rbFacturaGlobalTimbrar|null):Observable<RespuestaBase>{ const url = "{empresa}/contabilidad/facturasglobales/{id}/timbrar"; return this.API_CALL<RespuestaBase>("PATCH", url, variables, querystrings, body); }
+    public DELETE_ContabilidadFacturasglobalesTimbrar(variables?:nd_uEmpresaId|null, querystrings?:null, body?:null|null):Observable<RespuestaBase>{ const url = "{empresa}/contabilidad/facturasglobales/{id}/timbrar"; return this.API_CALL<RespuestaBase>("DELETE", url, variables, querystrings, body); }
     public GET_ContabilidadDescargasmasivasNotificar(variables?:nd_uEmpresaId|null, querystrings?:null):Observable<RespuestaBase>{ const url = "{empresa}/contabilidad/descargasmasivas/{id}/notificar"; return this.API_CALL<RespuestaBase>("GET", url, variables, querystrings); }
     public GET_ContabilidadDescargasmasivas(variables?:nd_uEmpresa|nd_uEmpresaId|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaDescargasMasivasModulo|RespuestaDescargaMasivaElemento>{ const firma = this.ObtenerFirmaDeVariables(variables); let url:string; switch(firma){case "empresa": url = "{empresa}/contabilidad/descargasmasivas"; break; case "empresa-id": url = "{empresa}/contabilidad/descargasmasivas/{id}"; break; default: throw new Error("No fue posible determinar la firma del método: 'GET_ContabilidadDescargasmasivas'");}  return this.API_CALL<RespuestaDescargasMasivasModulo|RespuestaDescargaMasivaElemento>("GET", url, variables, querystrings); }
     public POST_ContabilidadDescargasmasivas(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbDescargaMasiva|null):Observable<RespuestaDescargaMasivaElemento>{ const url = "{empresa}/contabilidad/descargasmasivas"; return this.API_CALL<RespuestaDescargaMasivaElemento>("POST", url, variables, querystrings, body); }
@@ -458,6 +469,7 @@ export class AEWebService
     public POST_ContabilidadImportadorcfdiEquivalencias(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbImportadorCFDIEquivalencia|null):Observable<RespuestaImportadorCFDIEquivalenciaElemento>{ const url = "{empresa}/contabilidad/importadorcfdi/equivalencias"; return this.API_CALL<RespuestaImportadorCFDIEquivalenciaElemento>("POST", url, variables, querystrings, body); }
     public PATCH_ContabilidadImportadorcfdiEquivalencias(variables?:nd_uEmpresaId|null, querystrings?:null, body?:rbImportadorCFDIEquivalencia|null):Observable<RespuestaImportadorCFDIEquivalenciaElemento>{ const url = "{empresa}/contabilidad/importadorcfdi/equivalencias/{id}"; return this.API_CALL<RespuestaImportadorCFDIEquivalenciaElemento>("PATCH", url, variables, querystrings, body); }
     public DELETE_ContabilidadImportadorcfdiEquivalencias(variables?:nd_uEmpresaId|null, querystrings?:null, body?:null|null):Observable<RespuestaBase>{ const url = "{empresa}/contabilidad/importadorcfdi/equivalencias/{id}"; return this.API_CALL<RespuestaBase>("DELETE", url, variables, querystrings, body); }
+    public POST_ContabilidadDocumentoscobrados(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbDocumentosCobrados|null):Observable<RespuestaDocumentosCobrados>{ const url = "{empresa}/contabilidad/documentoscobrados"; return this.API_CALL<RespuestaDocumentosCobrados>("POST", url, variables, querystrings, body); }
     public GET_RutaLugares(variables?:nd_uEmpresa|nd_uEmpresaId|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaRutaLugaresModulo|RespuestaRutaLugarElemento>{ const firma = this.ObtenerFirmaDeVariables(variables); let url:string; switch(firma){case "empresa": url = "{empresa}/ruta/lugares"; break; case "empresa-id": url = "{empresa}/ruta/lugares/{id}"; break; default: throw new Error("No fue posible determinar la firma del método: 'GET_RutaLugares'");}  return this.API_CALL<RespuestaRutaLugaresModulo|RespuestaRutaLugarElemento>("GET", url, variables, querystrings); }
     public POST_RutaLugares(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbRutaLugar|null):Observable<RespuestaRutaLugarElemento>{ const url = "{empresa}/ruta/lugares"; return this.API_CALL<RespuestaRutaLugarElemento>("POST", url, variables, querystrings, body); }
     public DELETE_RutaLugares(variables?:nd_uEmpresaId|null, querystrings?:null, body?:null|null):Observable<RespuestaBase>{ const url = "{empresa}/ruta/lugares/{id}"; return this.API_CALL<RespuestaBase>("DELETE", url, variables, querystrings, body); }
@@ -549,6 +561,7 @@ export class AEWebService
     public POST_MovimientoFolios(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbFolioDocumento|null):Observable<RespuestaFolioDocumentoElemento>{ const url = "{empresa}/movimiento/folios"; return this.API_CALL<RespuestaFolioDocumentoElemento>("POST", url, variables, querystrings, body); }
     public PATCH_MovimientoFolios(variables?:nd_uEmpresaId|null, querystrings?:null, body?:rbFolioDocumento|null):Observable<RespuestaFolioDocumentoElemento>{ const url = "{empresa}/movimiento/folios/{id}"; return this.API_CALL<RespuestaFolioDocumentoElemento>("PATCH", url, variables, querystrings, body); }
     public DELETE_MovimientoFolios(variables?:nd_uEmpresaId|null, querystrings?:null, body?:null|null):Observable<RespuestaBase>{ const url = "{empresa}/movimiento/folios/{id}"; return this.API_CALL<RespuestaBase>("DELETE", url, variables, querystrings, body); }
+    public GET_Estadosdecuenta(variables?:nd_uClienteIdEmpresa|null, querystrings?:nd_qDiasDeHistorial|null):Observable<RespuestaEstadoDeCuenta>{ const url = "{empresa}/estados-de-cuenta/{cliente_id}"; return this.API_CALL<RespuestaEstadoDeCuenta>("GET", url, variables, querystrings); }
     public GET_ContactoPedidosactivos(variables?:nd_uEmpresaId|null, querystrings?:null):Observable<RespuestaPedidosActivos>{ const url = "{empresa}/contacto/{id}/pedidosactivos"; return this.API_CALL<RespuestaPedidosActivos>("GET", url, variables, querystrings); }
     public GET_ContactoCobrosporaplicar(variables?:nd_uEmpresaId|null, querystrings?:null):Observable<RespuestaCobrosPorAplicarContacto>{ const url = "{empresa}/contacto/{id}/cobrosporaplicar"; return this.API_CALL<RespuestaCobrosPorAplicarContacto>("GET", url, variables, querystrings); }
     public POST_ContactoExpediente(variables?:nd_uEmpresa|null, querystrings?:null, body?:null|null):Observable<RespuestaInformacionExpedienteContacto>{ const url = "{empresa}/contacto/expediente"; return this.API_CALL<RespuestaInformacionExpedienteContacto>("POST", url, variables, querystrings, body); }

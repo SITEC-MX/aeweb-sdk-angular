@@ -87,6 +87,8 @@ export interface s_Presentacion
 
    imagenprincipal_repositorio?:number;
 
+   imagenprincipal_procesada?:boolean;
+
    publicado?:boolean;
 
    importancia?:number;

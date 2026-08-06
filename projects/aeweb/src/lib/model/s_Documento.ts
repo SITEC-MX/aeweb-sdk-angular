@@ -201,4 +201,14 @@ export interface s_Documento
    envioalmacen_id?:number;
 
    facturaglobal_id?:number;
+
+   fecha_primer_cobro?:string|Fecha;
+
+   fecha_ultimo_cobro?:string|Fecha;
+
+   fecha_cobro_total?:string|Fecha;
+
+   formapago_cobro_id?:number;
+
+   generando_pdf?:boolean;
 }
