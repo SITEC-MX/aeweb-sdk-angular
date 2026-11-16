@@ -38,6 +38,8 @@ export interface s_DocumentoJoin
 
    tipodocumento_requiere_autorizacion?:boolean;
 
+   tipodocumento_tipo?:number;
+
    direccionfacturacion_calle?:string;
 
    direccionfacturacion_municipio?:string;

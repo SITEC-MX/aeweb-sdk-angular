@@ -9,7 +9,7 @@ import { RespuestaBase } from "./RespuestaBase";
 import { nd_pResultadoRespuestaCategoriasModulo } from "./nd_pResultadoRespuestaCategoriasModulo";
 
 /**
- * EEncapsula la información de la respuesta del módulo categoría
+ * Encapsula la información de la respuesta del módulo categoría
  */
 export interface RespuestaCategoriasModulo extends RespuestaBase
 {

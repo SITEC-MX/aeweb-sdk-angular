@@ -6,10 +6,11 @@
  */
 
 import { s_Existencia } from "./s_Existencia";
+import { s_ExistenciaJoin } from "./s_ExistenciaJoin";
 
 /**
  * Encapsula la información completa de una existencia.
  */
-export interface Existencia extends s_Existencia
+export interface Existencia extends s_Existencia, s_ExistenciaJoin
 {
 }

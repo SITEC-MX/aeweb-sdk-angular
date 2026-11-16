@@ -211,4 +211,6 @@ export interface s_Documento
    formapago_cobro_id?:number;
 
    generando_pdf?:boolean;
+
+   movimiento_id?:number;
 }
