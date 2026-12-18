@@ -35,9 +35,14 @@ export interface s_Documento
    creacion_fecha?:string|Fecha;
 
    /**
-    * Tiempo de emisión del documento
+    * Fecha de emisión del documento
     */
    emision_fecha?:string|Fecha;
+
+   /**
+    * Fecha de pago documento tipo Cobro o Abono
+    */
+   pago_fecha?:string|Fecha;
 
    /**
     * Tiempo de cancelación del documento
@@ -213,4 +218,6 @@ export interface s_Documento
    generando_pdf?:boolean;
 
    movimiento_id?:number;
+
+   conceptos_resumen?:string;
 }

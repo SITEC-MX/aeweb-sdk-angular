@@ -6,12 +6,12 @@
  */
 
 import { RespuestaBase } from "./RespuestaBase";
-import { ExpedienteContactoInformacion } from "./ExpedienteContactoInformacion";
+import { ExpedienteContacto } from "./ExpedienteContacto";
 
 /**
  * Encapsula la información de la respuesta al agregar o modificar expediente de contacto
  */
 export interface RespuestaInformacionExpedienteContacto extends RespuestaBase
 {
-   resultado:ExpedienteContactoInformacion;
+   resultado:ExpedienteContacto;
 }

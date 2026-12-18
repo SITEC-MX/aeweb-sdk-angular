@@ -13,7 +13,7 @@ export interface nd_uEmpresaId
    empresa?:string;
 
    /**
-    * ID de la apikey
+    * ID del proceso de inventario
     */
    id:number;
 }

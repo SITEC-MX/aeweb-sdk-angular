@@ -43,7 +43,9 @@ import { RespuestaComisionDefinicionesModulo } from "./model/RespuestaComisionDe
 import { RespuestaComisionPeriodoElemento } from "./model/RespuestaComisionPeriodoElemento";
 import { RespuestaComisionPeriodosModulo } from "./model/RespuestaComisionPeriodosModulo";
 import { RespuestaComprasPorAsociar } from "./model/RespuestaComprasPorAsociar";
+import { RespuestaComunicacionesContacto } from "./model/RespuestaComunicacionesContacto";
 import { RespuestaConfigAutotransportesCFDIModulo } from "./model/RespuestaConfigAutotransportesCFDIModulo";
+import { RespuestaContactoElemento } from "./model/RespuestaContactoElemento";
 import { RespuestaContactosModulo } from "./model/RespuestaContactosModulo";
 import { RespuestaCostoPresentacion } from "./model/RespuestaCostoPresentacion";
 import { RespuestaCrearFacturaGlobal } from "./model/RespuestaCrearFacturaGlobal";
@@ -56,6 +58,7 @@ import { RespuestaDefinicionesExpedienteContactoModulo } from "./model/Respuesta
 import { RespuestaDescargaMasivaElemento } from "./model/RespuestaDescargaMasivaElemento";
 import { RespuestaDescargasMasivasModulo } from "./model/RespuestaDescargasMasivasModulo";
 import { RespuestaDescargasMasivasRangoDisponible } from "./model/RespuestaDescargasMasivasRangoDisponible";
+import { RespuestaDireccionesContacto } from "./model/RespuestaDireccionesContacto";
 import { RespuestaDocumentoAleatorio } from "./model/RespuestaDocumentoAleatorio";
 import { RespuestaDocumentoArchivo } from "./model/RespuestaDocumentoArchivo";
 import { RespuestaDocumentoCobro } from "./model/RespuestaDocumentoCobro";
@@ -66,11 +69,14 @@ import { RespuestaDocumentoPublico } from "./model/RespuestaDocumentoPublico";
 import { RespuestaDocumentosCobrados } from "./model/RespuestaDocumentosCobrados";
 import { RespuestaDocumentosModulo } from "./model/RespuestaDocumentosModulo";
 import { RespuestaDocumentosSurtidos } from "./model/RespuestaDocumentosSurtidos";
+import { RespuestaEsquemaPrecioElemento } from "./model/RespuestaEsquemaPrecioElemento";
+import { RespuestaEsquemasPrecioModulo } from "./model/RespuestaEsquemasPrecioModulo";
 import { RespuestaEstadoCFDISAT } from "./model/RespuestaEstadoCFDISAT";
 import { RespuestaEstadoCuentaElemento } from "./model/RespuestaEstadoCuentaElemento";
 import { RespuestaEstadoDeCuenta } from "./model/RespuestaEstadoDeCuenta";
 import { RespuestaEstadosCuentasModulo } from "./model/RespuestaEstadosCuentasModulo";
 import { RespuestaExistenciasModulo } from "./model/RespuestaExistenciasModulo";
+import { RespuestaExpedientesContacto } from "./model/RespuestaExpedientesContacto";
 import { RespuestaExportacionesCFDIModulo } from "./model/RespuestaExportacionesCFDIModulo";
 import { RespuestaExtensionDocumentoPorImprimir } from "./model/RespuestaExtensionDocumentoPorImprimir";
 import { RespuestaFacturaGlobalElemento } from "./model/RespuestaFacturaGlobalElemento";
@@ -100,10 +106,16 @@ import { RespuestaImportadorCFDIProveedorElemento } from "./model/RespuestaImpor
 import { RespuestaImportadorCFDIProveedoresModulo } from "./model/RespuestaImportadorCFDIProveedoresModulo";
 import { RespuestaImportadorCFDIValidacion } from "./model/RespuestaImportadorCFDIValidacion";
 import { RespuestaInformacionExpedienteContacto } from "./model/RespuestaInformacionExpedienteContacto";
+import { RespuestaInventarioProcesoConteoConteosModulo } from "./model/RespuestaInventarioProcesoConteoConteosModulo";
+import { RespuestaInventarioProcesoConteoElemento } from "./model/RespuestaInventarioProcesoConteoElemento";
+import { RespuestaInventarioProcesoElemento } from "./model/RespuestaInventarioProcesoElemento";
+import { RespuestaInventarioProcesosModulo } from "./model/RespuestaInventarioProcesosModulo";
 import { RespuestaKardex } from "./model/RespuestaKardex";
 import { RespuestaLogin } from "./model/RespuestaLogin";
 import { RespuestaMarcaElemento } from "./model/RespuestaMarcaElemento";
 import { RespuestaMarcasModulo } from "./model/RespuestaMarcasModulo";
+import { RespuestaMonedaElemento } from "./model/RespuestaMonedaElemento";
+import { RespuestaMonedasModulo } from "./model/RespuestaMonedasModulo";
 import { RespuestaMotivosCancelacionCFDIModulo } from "./model/RespuestaMotivosCancelacionCFDIModulo";
 import { RespuestaMovimientosEstadosCuentasModulo } from "./model/RespuestaMovimientosEstadosCuentasModulo";
 import { RespuestaObjetosImpuestoCFDIModulo } from "./model/RespuestaObjetosImpuestoCFDIModulo";
@@ -117,13 +129,21 @@ import { RespuestaPerfilPublicoUsuarioTienda } from "./model/RespuestaPerfilPubl
 import { RespuestaPreciosModulo } from "./model/RespuestaPreciosModulo";
 import { RespuestaPresentacionDestacadaElemento } from "./model/RespuestaPresentacionDestacadaElemento";
 import { RespuestaPresentacionElemento } from "./model/RespuestaPresentacionElemento";
+import { RespuestaPresentacionExistencias } from "./model/RespuestaPresentacionExistencias";
 import { RespuestaPresentacionesDeGrupoPresentacion } from "./model/RespuestaPresentacionesDeGrupoPresentacion";
 import { RespuestaPresentacionesDestacadasModulo } from "./model/RespuestaPresentacionesDestacadasModulo";
 import { RespuestaPresentacionesModulo } from "./model/RespuestaPresentacionesModulo";
 import { RespuestaProductoElemento } from "./model/RespuestaProductoElemento";
 import { RespuestaProductosDeCategoria } from "./model/RespuestaProductosDeCategoria";
 import { RespuestaProductosModulo } from "./model/RespuestaProductosModulo";
+import { RespuestaRHAsistenciaElemento } from "./model/RespuestaRHAsistenciaElemento";
+import { RespuestaRHAsistenciasModulo } from "./model/RespuestaRHAsistenciasModulo";
+import { RespuestaRHDetalleAsistenciaElemento } from "./model/RespuestaRHDetalleAsistenciaElemento";
+import { RespuestaRHDetallesAsistenciaModulo } from "./model/RespuestaRHDetallesAsistenciaModulo";
+import { RespuestaRegimenFiscalCFDIElemento } from "./model/RespuestaRegimenFiscalCFDIElemento";
+import { RespuestaRegimenesFiscalesCFDIModulo } from "./model/RespuestaRegimenesFiscalesCFDIModulo";
 import { RespuestaRegionElemento } from "./model/RespuestaRegionElemento";
+import { RespuestaRegionesContacto } from "./model/RespuestaRegionesContacto";
 import { RespuestaRegionesModulo } from "./model/RespuestaRegionesModulo";
 import { RespuestaReporteConduccion } from "./model/RespuestaReporteConduccion";
 import { RespuestaReporteConduccionElemento } from "./model/RespuestaReporteConduccionElemento";
@@ -142,6 +162,7 @@ import { RespuestaRutaLugaresModulo } from "./model/RespuestaRutaLugaresModulo";
 import { RespuestaSolicitudDescargaElemento } from "./model/RespuestaSolicitudDescargaElemento";
 import { RespuestaSolicitudesDescargaModulo } from "./model/RespuestaSolicitudesDescargaModulo";
 import { RespuestaTPVAgregarDocumento } from "./model/RespuestaTPVAgregarDocumento";
+import { RespuestaTelefonosContacto } from "./model/RespuestaTelefonosContacto";
 import { RespuestaTiempoCobranza } from "./model/RespuestaTiempoCobranza";
 import { RespuestaTiendaContactoElemento } from "./model/RespuestaTiendaContactoElemento";
 import { RespuestaTiendaContactosModulo } from "./model/RespuestaTiendaContactosModulo";
@@ -172,6 +193,7 @@ import { nd_qFechaFinFechaInicio } from "./model/nd_qFechaFinFechaInicio";
 import { nd_qFinInicio } from "./model/nd_qFinInicio";
 import { nd_qGrupopresentacionIdMarcaIdPresentacionId } from "./model/nd_qGrupopresentacionIdMarcaIdPresentacionId";
 import { nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros } from "./model/nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros";
+import { nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistrosTipo } from "./model/nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistrosTipo";
 import { nd_uAleatorioEmpresaId } from "./model/nd_uAleatorioEmpresaId";
 import { nd_uAleatorioEmpresaIdOpenpayId } from "./model/nd_uAleatorioEmpresaIdOpenpayId";
 import { nd_uAlmacenIdEmpresaMarcaId } from "./model/nd_uAlmacenIdEmpresaMarcaId";
@@ -181,6 +203,7 @@ import { nd_uEmpresa } from "./model/nd_uEmpresa";
 import { nd_uEmpresaFolio } from "./model/nd_uEmpresaFolio";
 import { nd_uEmpresaFolioRfc } from "./model/nd_uEmpresaFolioRfc";
 import { nd_uEmpresaId } from "./model/nd_uEmpresaId";
+import { nd_uEmpresaIdPresentacionId } from "./model/nd_uEmpresaIdPresentacionId";
 import { rbAlmacen } from "./model/rbAlmacen";
 import { rbApikey } from "./model/rbApikey";
 import { rbAppLogin } from "./model/rbAppLogin";
@@ -191,6 +214,7 @@ import { rbClienteAutorizarLimite } from "./model/rbClienteAutorizarLimite";
 import { rbComisionDefinicion } from "./model/rbComisionDefinicion";
 import { rbComisionPeriodo } from "./model/rbComisionPeriodo";
 import { rbConciliacionEstadoCuenta } from "./model/rbConciliacionEstadoCuenta";
+import { rbContacto } from "./model/rbContacto";
 import { rbCuenta } from "./model/rbCuenta";
 import { rbCuentaBancaria } from "./model/rbCuentaBancaria";
 import { rbDefinicionExpedienteContacto } from "./model/rbDefinicionExpedienteContacto";
@@ -202,6 +226,7 @@ import { rbDocumentoDuplicar } from "./model/rbDocumentoDuplicar";
 import { rbDocumentoVincularFacturaRecibida } from "./model/rbDocumentoVincularFacturaRecibida";
 import { rbDocumentosCobrados } from "./model/rbDocumentosCobrados";
 import { rbDocumentosSurtidos } from "./model/rbDocumentosSurtidos";
+import { rbEsquemaPrecio } from "./model/rbEsquemaPrecio";
 import { rbExtensionDocumentoPorImprimir } from "./model/rbExtensionDocumentoPorImprimir";
 import { rbFacturaGlobal } from "./model/rbFacturaGlobal";
 import { rbFacturaGlobalTimbrar } from "./model/rbFacturaGlobalTimbrar";
@@ -218,13 +243,17 @@ import { rbIgnorarEstadoCuenta } from "./model/rbIgnorarEstadoCuenta";
 import { rbImportadorCFDIEquivalencia } from "./model/rbImportadorCFDIEquivalencia";
 import { rbImportadorCFDIProveedor } from "./model/rbImportadorCFDIProveedor";
 import { rbIndicarCantidadSurtida } from "./model/rbIndicarCantidadSurtida";
+import { rbInventarioProceso } from "./model/rbInventarioProceso";
+import { rbInventarioProcesoConteo } from "./model/rbInventarioProcesoConteo";
 import { rbMarca } from "./model/rbMarca";
+import { rbMoneda } from "./model/rbMoneda";
 import { rbOrdenPago } from "./model/rbOrdenPago";
 import { rbPedidoTPV } from "./model/rbPedidoTPV";
 import { rbPresentacion } from "./model/rbPresentacion";
 import { rbPresentacionDestacada } from "./model/rbPresentacionDestacada";
 import { rbProducto } from "./model/rbProducto";
 import { rbQuery } from "./model/rbQuery";
+import { rbRHDetalleAsistencia } from "./model/rbRHDetalleAsistencia";
 import { rbRegion } from "./model/rbRegion";
 import { rbRestriccionVenta } from "./model/rbRestriccionVenta";
 import { rbRutaAsignacion } from "./model/rbRutaAsignacion";
@@ -446,6 +475,7 @@ export class AEWebService
     public PATCH_PerfilFotografia(variables?:nd_uEmpresa|null, querystrings?:null, body?:ProporcionarFotografiaPerfil|null):Observable<RespuestaCambioFotografiaPerfil>{ const url = "{empresa}/perfil/fotografia"; return this.API_CALL<RespuestaCambioFotografiaPerfil>("PATCH", url, variables, querystrings, body); }
     public GET_PerfilHistorial(variables?:nd_uEmpresa|null, querystrings?:null):Observable<RespuestaHistorialesModulo>{ const url = "{empresa}/perfil/historial"; return this.API_CALL<RespuestaHistorialesModulo>("GET", url, variables, querystrings); }
     public GET_CfdiUsocfdis(variables?:nd_uEmpresa|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaUsosCFDIModulo>{ const url = "{empresa}/cfdi/usocfdis"; return this.API_CALL<RespuestaUsosCFDIModulo>("GET", url, variables, querystrings); }
+    public GET_CfdiRegimenesfiscales(variables?:nd_uEmpresa|nd_uEmpresaId|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaRegimenesFiscalesCFDIModulo|RespuestaRegimenFiscalCFDIElemento>{ const firma = this.ObtenerFirmaDeVariables(variables); let url:string; switch(firma){case "empresa": url = "{empresa}/cfdi/regimenesfiscales"; break; case "empresa-id": url = "{empresa}/cfdi/regimenesfiscales/{id}"; break; default: throw new Error("No fue posible determinar la firma del método: 'GET_CfdiRegimenesfiscales'");}  return this.API_CALL<RespuestaRegimenesFiscalesCFDIModulo|RespuestaRegimenFiscalCFDIElemento>("GET", url, variables, querystrings); }
     public GET_CfdiExportaciones(variables?:nd_uEmpresa|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaExportacionesCFDIModulo>{ const url = "{empresa}/cfdi/exportaciones"; return this.API_CALL<RespuestaExportacionesCFDIModulo>("GET", url, variables, querystrings); }
     public GET_CfdiObjetoimpuestos(variables?:nd_uEmpresa|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaObjetosImpuestoCFDIModulo>{ const url = "{empresa}/cfdi/objetoimpuestos"; return this.API_CALL<RespuestaObjetosImpuestoCFDIModulo>("GET", url, variables, querystrings); }
     public GET_CfdiMotivoscancelacion(variables?:nd_uEmpresa|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaMotivosCancelacionCFDIModulo>{ const url = "{empresa}/cfdi/motivoscancelacion"; return this.API_CALL<RespuestaMotivosCancelacionCFDIModulo>("GET", url, variables, querystrings); }
@@ -500,6 +530,13 @@ export class AEWebService
     public POST_ContabilidadEstadoscuentasConciliar(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbConciliacionEstadoCuenta|null):Observable<RespuestaBase>{ const url = "{empresa}/contabilidad/estadoscuentas/conciliar"; return this.API_CALL<RespuestaBase>("POST", url, variables, querystrings, body); }
     public POST_ContabilidadEstadoscuentasIgnorar(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbIgnorarEstadoCuenta|null):Observable<RespuestaBase>{ const url = "{empresa}/contabilidad/estadoscuentas/ignorar"; return this.API_CALL<RespuestaBase>("POST", url, variables, querystrings, body); }
     public GET_ContabilidadEstadoscuentasMovimientos(variables?:nd_uEmpresaId|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaMovimientosEstadosCuentasModulo>{ const url = "{empresa}/contabilidad/estadoscuentas/{id}/movimientos"; return this.API_CALL<RespuestaMovimientosEstadosCuentasModulo>("GET", url, variables, querystrings); }
+    public POST_ContabilidadEstadoscuentasConciliarautomaticamente(variables?:nd_uEmpresaId|null, querystrings?:null, body?:null|null):Observable<RespuestaBase>{ const url = "{empresa}/contabilidad/estadoscuentas/{id}/conciliar-automaticamente"; return this.API_CALL<RespuestaBase>("POST", url, variables, querystrings, body); }
+    public GET_ContabilidadEsquemasprecio(variables?:nd_uEmpresa|nd_uEmpresaId|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaEsquemasPrecioModulo|RespuestaEsquemaPrecioElemento>{ const firma = this.ObtenerFirmaDeVariables(variables); let url:string; switch(firma){case "empresa": url = "{empresa}/contabilidad/esquemasprecio"; break; case "empresa-id": url = "{empresa}/contabilidad/esquemasprecio/{id}"; break; default: throw new Error("No fue posible determinar la firma del método: 'GET_ContabilidadEsquemasprecio'");}  return this.API_CALL<RespuestaEsquemasPrecioModulo|RespuestaEsquemaPrecioElemento>("GET", url, variables, querystrings); }
+    public POST_ContabilidadEsquemasprecio(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbEsquemaPrecio|null):Observable<RespuestaEsquemaPrecioElemento>{ const url = "{empresa}/contabilidad/esquemasprecio"; return this.API_CALL<RespuestaEsquemaPrecioElemento>("POST", url, variables, querystrings, body); }
+    public PATCH_ContabilidadEsquemasprecio(variables?:nd_uEmpresaId|null, querystrings?:null, body?:rbEsquemaPrecio|null):Observable<RespuestaEsquemaPrecioElemento>{ const url = "{empresa}/contabilidad/esquemasprecio/{id}"; return this.API_CALL<RespuestaEsquemaPrecioElemento>("PATCH", url, variables, querystrings, body); }
+    public DELETE_ContabilidadEsquemasprecio(variables?:nd_uEmpresaId|null, querystrings?:null, body?:null|null):Observable<RespuestaBase>{ const url = "{empresa}/contabilidad/esquemasprecio/{id}"; return this.API_CALL<RespuestaBase>("DELETE", url, variables, querystrings, body); }
+    public GET_ContabilidadMonedas(variables?:nd_uEmpresa|nd_uEmpresaId|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaMonedasModulo|RespuestaMonedaElemento>{ const firma = this.ObtenerFirmaDeVariables(variables); let url:string; switch(firma){case "empresa": url = "{empresa}/contabilidad/monedas"; break; case "empresa-id": url = "{empresa}/contabilidad/monedas/{id}"; break; default: throw new Error("No fue posible determinar la firma del método: 'GET_ContabilidadMonedas'");}  return this.API_CALL<RespuestaMonedasModulo|RespuestaMonedaElemento>("GET", url, variables, querystrings); }
+    public POST_ContabilidadMonedas(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbMoneda|null):Observable<RespuestaMonedaElemento>{ const url = "{empresa}/contabilidad/monedas"; return this.API_CALL<RespuestaMonedaElemento>("POST", url, variables, querystrings, body); }
     public GET_RutaLugares(variables?:nd_uEmpresa|nd_uEmpresaId|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaRutaLugaresModulo|RespuestaRutaLugarElemento>{ const firma = this.ObtenerFirmaDeVariables(variables); let url:string; switch(firma){case "empresa": url = "{empresa}/ruta/lugares"; break; case "empresa-id": url = "{empresa}/ruta/lugares/{id}"; break; default: throw new Error("No fue posible determinar la firma del método: 'GET_RutaLugares'");}  return this.API_CALL<RespuestaRutaLugaresModulo|RespuestaRutaLugarElemento>("GET", url, variables, querystrings); }
     public POST_RutaLugares(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbRutaLugar|null):Observable<RespuestaRutaLugarElemento>{ const url = "{empresa}/ruta/lugares"; return this.API_CALL<RespuestaRutaLugarElemento>("POST", url, variables, querystrings, body); }
     public DELETE_RutaLugares(variables?:nd_uEmpresaId|null, querystrings?:null, body?:null|null):Observable<RespuestaBase>{ const url = "{empresa}/ruta/lugares/{id}"; return this.API_CALL<RespuestaBase>("DELETE", url, variables, querystrings, body); }
@@ -549,6 +586,7 @@ export class AEWebService
     public POST_InventarioRestriccionesventa(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbRestriccionVenta|null):Observable<RespuestaRestriccionVentaElemento>{ const url = "{empresa}/inventario/restriccionesventa"; return this.API_CALL<RespuestaRestriccionVentaElemento>("POST", url, variables, querystrings, body); }
     public PATCH_InventarioRestriccionesventa(variables?:nd_uEmpresaId|null, querystrings?:null, body?:rbRestriccionVenta|null):Observable<RespuestaRestriccionVentaElemento>{ const url = "{empresa}/inventario/restriccionesventa/{id}"; return this.API_CALL<RespuestaRestriccionVentaElemento>("PATCH", url, variables, querystrings, body); }
     public DELETE_InventarioRestriccionesventa(variables?:nd_uEmpresaId|null, querystrings?:null, body?:null|null):Observable<RespuestaBase>{ const url = "{empresa}/inventario/restriccionesventa/{id}"; return this.API_CALL<RespuestaBase>("DELETE", url, variables, querystrings, body); }
+    public GET_InventarioPresentacionesExistencias(variables?:nd_uEmpresaId|null, querystrings?:null):Observable<RespuestaPresentacionExistencias>{ const url = "{empresa}/inventario/presentaciones/{id}/existencias"; return this.API_CALL<RespuestaPresentacionExistencias>("GET", url, variables, querystrings); }
     public GET_InventarioGrupospresentaciones(variables?:nd_uEmpresa|nd_uEmpresaId|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaGruposPresentacionesModulo|RespuestaGrupoPresentacionElemento>{ const firma = this.ObtenerFirmaDeVariables(variables); let url:string; switch(firma){case "empresa": url = "{empresa}/inventario/grupospresentaciones"; break; case "empresa-id": url = "{empresa}/inventario/grupospresentaciones/{id}"; break; default: throw new Error("No fue posible determinar la firma del método: 'GET_InventarioGrupospresentaciones'");}  return this.API_CALL<RespuestaGruposPresentacionesModulo|RespuestaGrupoPresentacionElemento>("GET", url, variables, querystrings); }
     public POST_InventarioGrupospresentaciones(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbGrupoPresentacion|null):Observable<RespuestaGrupoPresentacionElemento>{ const url = "{empresa}/inventario/grupospresentaciones"; return this.API_CALL<RespuestaGrupoPresentacionElemento>("POST", url, variables, querystrings, body); }
     public PATCH_InventarioGrupospresentaciones(variables?:nd_uEmpresaId|null, querystrings?:null, body?:rbGrupoPresentacion|null):Observable<RespuestaGrupoPresentacionElemento>{ const url = "{empresa}/inventario/grupospresentaciones/{id}"; return this.API_CALL<RespuestaGrupoPresentacionElemento>("PATCH", url, variables, querystrings, body); }
@@ -594,9 +632,11 @@ export class AEWebService
     public GET_Estadosdecuenta(variables?:nd_uClienteIdEmpresa|null, querystrings?:nd_qDiasDeHistorial|null):Observable<RespuestaEstadoDeCuenta>{ const url = "{empresa}/estados-de-cuenta/{cliente_id}"; return this.API_CALL<RespuestaEstadoDeCuenta>("GET", url, variables, querystrings); }
     public GET_ContactoPedidosactivos(variables?:nd_uEmpresaId|null, querystrings?:null):Observable<RespuestaPedidosActivos>{ const url = "{empresa}/contacto/{id}/pedidosactivos"; return this.API_CALL<RespuestaPedidosActivos>("GET", url, variables, querystrings); }
     public GET_ContactoCobrosporaplicar(variables?:nd_uEmpresaId|null, querystrings?:null):Observable<RespuestaCobrosPorAplicarContacto>{ const url = "{empresa}/contacto/{id}/cobrosporaplicar"; return this.API_CALL<RespuestaCobrosPorAplicarContacto>("GET", url, variables, querystrings); }
-    public POST_ContactosClientesQuery(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbQuery|null):Observable<RespuestaContactosModulo>{ const url = "{empresa}/contactos/clientes/query"; return this.API_CALL<RespuestaContactosModulo>("POST", url, variables, querystrings, body); }
-    public POST_ContactosProveedoresQuery(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbQuery|null):Observable<RespuestaContactosModulo>{ const url = "{empresa}/contactos/proveedores/query"; return this.API_CALL<RespuestaContactosModulo>("POST", url, variables, querystrings, body); }
-    public POST_ContactosEmpleadosQuery(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbQuery|null):Observable<RespuestaContactosModulo>{ const url = "{empresa}/contactos/empleados/query"; return this.API_CALL<RespuestaContactosModulo>("POST", url, variables, querystrings, body); }
+    public GET_Contactos(variables?:nd_uEmpresa|nd_uEmpresaId|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistrosTipo|null):Observable<RespuestaContactosModulo|RespuestaContactoElemento>{ const firma = this.ObtenerFirmaDeVariables(variables); let url:string; switch(firma){case "empresa": url = "{empresa}/contactos"; break; case "empresa-id": url = "{empresa}/contactos/{id}"; break; default: throw new Error("No fue posible determinar la firma del método: 'GET_Contactos'");}  return this.API_CALL<RespuestaContactosModulo|RespuestaContactoElemento>("GET", url, variables, querystrings); }
+    public POST_Contactos(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbContacto|null):Observable<RespuestaContactoElemento>{ const url = "{empresa}/contactos"; return this.API_CALL<RespuestaContactoElemento>("POST", url, variables, querystrings, body); }
+    public PATCH_Contactos(variables?:nd_uEmpresaId|null, querystrings?:null, body?:rbContacto|null):Observable<RespuestaContactoElemento>{ const url = "{empresa}/contactos/{id}"; return this.API_CALL<RespuestaContactoElemento>("PATCH", url, variables, querystrings, body); }
+    public DELETE_Contactos(variables?:nd_uEmpresaId|null, querystrings?:null, body?:null|null):Observable<RespuestaBase>{ const url = "{empresa}/contactos/{id}"; return this.API_CALL<RespuestaBase>("DELETE", url, variables, querystrings, body); }
+    public POST_ContactosQuery(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbQuery|null):Observable<RespuestaContactosModulo>{ const url = "{empresa}/contactos/query"; return this.API_CALL<RespuestaContactosModulo>("POST", url, variables, querystrings, body); }
     public POST_ContactoExpediente(variables?:nd_uEmpresa|null, querystrings?:null, body?:null|null):Observable<RespuestaInformacionExpedienteContacto>{ const url = "{empresa}/contacto/expediente"; return this.API_CALL<RespuestaInformacionExpedienteContacto>("POST", url, variables, querystrings, body); }
     public POST_HerramientasDocumentosconpresentacion(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbHerramientaDocumentosConPresentacion|null):Observable<RespuestaHerramientaDocumentosConPresentacion>{ const url = "{empresa}/herramientas/documentosconpresentacion"; return this.API_CALL<RespuestaHerramientaDocumentosConPresentacion>("POST", url, variables, querystrings, body); }
     public GET_HerramientasPrecios(variables?:nd_uEmpresa|null, querystrings?:nd_qGrupopresentacionIdMarcaIdPresentacionId|null):Observable<RespuestaHerramientaPrecios>{ const url = "{empresa}/herramientas/precios"; return this.API_CALL<RespuestaHerramientaPrecios>("GET", url, variables, querystrings); }
@@ -624,8 +664,21 @@ export class AEWebService
     public GET_TpvClientesAutorizaciones(variables?:nd_uEmpresaId|null, querystrings?:null):Observable<RespuestaClientesAutorizacionesActivas>{ const url = "{empresa}/tpv/clientes/{id}/autorizaciones"; return this.API_CALL<RespuestaClientesAutorizacionesActivas>("GET", url, variables, querystrings); }
     public POST_TpvDocumentos(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbPedidoTPV|null):Observable<RespuestaTPVAgregarDocumento>{ const url = "{empresa}/tpv/documentos"; return this.API_CALL<RespuestaTPVAgregarDocumento>("POST", url, variables, querystrings, body); }
     public POST_AppLogin(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbAppLogin|null):Observable<RespuestaAppLogin>{ const url = "{empresa}/app/login"; return this.API_CALL<RespuestaAppLogin>("POST", url, variables, querystrings, body); }
+    public GET_AlmacenInventarioProcesos(variables?:nd_uEmpresa|nd_uEmpresaId|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaInventarioProcesosModulo|RespuestaInventarioProcesoElemento>{ const firma = this.ObtenerFirmaDeVariables(variables); let url:string; switch(firma){case "empresa": url = "{empresa}/almacen/inventario/procesos"; break; case "empresa-id": url = "{empresa}/almacen/inventario/procesos/{id}"; break; default: throw new Error("No fue posible determinar la firma del método: 'GET_AlmacenInventarioProcesos'");}  return this.API_CALL<RespuestaInventarioProcesosModulo|RespuestaInventarioProcesoElemento>("GET", url, variables, querystrings); }
+    public POST_AlmacenInventarioProcesos(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbInventarioProceso|null):Observable<RespuestaInventarioProcesoElemento>{ const url = "{empresa}/almacen/inventario/procesos"; return this.API_CALL<RespuestaInventarioProcesoElemento>("POST", url, variables, querystrings, body); }
+    public PATCH_AlmacenInventarioProcesos(variables?:nd_uEmpresaId|null, querystrings?:null, body?:rbInventarioProceso|null):Observable<RespuestaInventarioProcesoElemento>{ const url = "{empresa}/almacen/inventario/procesos/{id}"; return this.API_CALL<RespuestaInventarioProcesoElemento>("PATCH", url, variables, querystrings, body); }
+    public DELETE_AlmacenInventarioProcesos(variables?:nd_uEmpresaId|null, querystrings?:null, body?:null|null):Observable<RespuestaBase>{ const url = "{empresa}/almacen/inventario/procesos/{id}"; return this.API_CALL<RespuestaBase>("DELETE", url, variables, querystrings, body); }
+    public GET_AlmacenInventarioProcesosConteos(variables?:nd_uEmpresaId|nd_uEmpresaIdPresentacionId|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaInventarioProcesoConteoConteosModulo|RespuestaInventarioProcesoConteoElemento>{ const firma = this.ObtenerFirmaDeVariables(variables); let url:string; switch(firma){case "empresa-id": url = "{empresa}/almacen/inventario/procesos/{id}/conteos"; break; case "empresa-id-presentacion_id": url = "{empresa}/almacen/inventario/procesos/{id}/conteos/{presentacion_id}"; break; default: throw new Error("No fue posible determinar la firma del método: 'GET_AlmacenInventarioProcesosConteos'");}  return this.API_CALL<RespuestaInventarioProcesoConteoConteosModulo|RespuestaInventarioProcesoConteoElemento>("GET", url, variables, querystrings); }
+    public POST_AlmacenInventarioProcesosConteos(variables?:nd_uEmpresaIdPresentacionId|null, querystrings?:null, body?:rbInventarioProcesoConteo|null):Observable<RespuestaBase>{ const url = "{empresa}/almacen/inventario/procesos/{id}/conteos/{presentacion_id}"; return this.API_CALL<RespuestaBase>("POST", url, variables, querystrings, body); }
+    public PATCH_AlmacenInventarioProcesosConteos(variables?:nd_uEmpresaIdPresentacionId|null, querystrings?:null, body?:null|null):Observable<RespuestaBase>{ const url = "{empresa}/almacen/inventario/procesos/{id}/conteos/{presentacion_id}"; return this.API_CALL<RespuestaBase>("PATCH", url, variables, querystrings, body); }
+    public DELETE_AlmacenInventarioProcesosConteos(variables?:nd_uEmpresaIdPresentacionId|null, querystrings?:null, body?:null|null):Observable<RespuestaBase>{ const url = "{empresa}/almacen/inventario/procesos/{id}/conteos/{presentacion_id}"; return this.API_CALL<RespuestaBase>("DELETE", url, variables, querystrings, body); }
     public GET_ContactosClientesAutorizaciones(variables?:nd_uEmpresaId|null, querystrings?:null):Observable<RespuestaClientesAutorizaciones>{ const url = "{empresa}/contactos/clientes/{id}/autorizaciones"; return this.API_CALL<RespuestaClientesAutorizaciones>("GET", url, variables, querystrings); }
     public POST_ContactosClientesAutorizaciones(variables?:nd_uEmpresaId|null, querystrings?:null, body?:rbClienteAutorizarLimite|null):Observable<RespuestaBase>{ const url = "{empresa}/contactos/clientes/{id}/autorizaciones"; return this.API_CALL<RespuestaBase>("POST", url, variables, querystrings, body); }
+    public GET_ContactosRegiones(variables?:nd_uEmpresaId|null, querystrings?:null):Observable<RespuestaRegionesContacto>{ const url = "{empresa}/contactos/{id}/regiones"; return this.API_CALL<RespuestaRegionesContacto>("GET", url, variables, querystrings); }
+    public GET_ContactosTelefonos(variables?:nd_uEmpresaId|null, querystrings?:null):Observable<RespuestaTelefonosContacto>{ const url = "{empresa}/contactos/{id}/telefonos"; return this.API_CALL<RespuestaTelefonosContacto>("GET", url, variables, querystrings); }
+    public GET_ContactosDirecciones(variables?:nd_uEmpresaId|null, querystrings?:null):Observable<RespuestaDireccionesContacto>{ const url = "{empresa}/contactos/{id}/direcciones"; return this.API_CALL<RespuestaDireccionesContacto>("GET", url, variables, querystrings); }
+    public GET_ContactosComunicaciones(variables?:nd_uEmpresaId|null, querystrings?:null):Observable<RespuestaComunicacionesContacto>{ const url = "{empresa}/contactos/{id}/comunicaciones"; return this.API_CALL<RespuestaComunicacionesContacto>("GET", url, variables, querystrings); }
+    public GET_ContactosExpedientes(variables?:nd_uEmpresaId|null, querystrings?:null):Observable<RespuestaExpedientesContacto>{ const url = "{empresa}/contactos/{id}/expedientes"; return this.API_CALL<RespuestaExpedientesContacto>("GET", url, variables, querystrings); }
     public GET_Cpmx(variables?:nd_uCpEmpresa|null, querystrings?:null):Observable<RespuestaCPs>{ const url = "{empresa}/cpmx/{cp}"; return this.API_CALL<RespuestaCPs>("GET", url, variables, querystrings); }
     public POST_TokenDesbloquear(variables?:nd_uEmpresaId|null, querystrings?:null, body?:null|null):Observable<RespuestaBase>{ const url = "{empresa}/token/{id}/desbloquear"; return this.API_CALL<RespuestaBase>("POST", url, variables, querystrings, body); }
     public GET_AewebApikeys(variables?:nd_uEmpresa|nd_uEmpresaId|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaApikeysModulo|RespuestaApikeyElemento>{ const firma = this.ObtenerFirmaDeVariables(variables); let url:string; switch(firma){case "empresa": url = "{empresa}/aeweb/apikeys"; break; case "empresa-id": url = "{empresa}/aeweb/apikeys/{id}"; break; default: throw new Error("No fue posible determinar la firma del método: 'GET_AewebApikeys'");}  return this.API_CALL<RespuestaApikeysModulo|RespuestaApikeyElemento>("GET", url, variables, querystrings); }
@@ -633,5 +686,11 @@ export class AEWebService
     public PATCH_AewebApikeys(variables?:nd_uEmpresaId|null, querystrings?:null, body?:rbApikey|null):Observable<RespuestaApikeyElemento>{ const url = "{empresa}/aeweb/apikeys/{id}"; return this.API_CALL<RespuestaApikeyElemento>("PATCH", url, variables, querystrings, body); }
     public DELETE_AewebApikeys(variables?:nd_uEmpresaId|null, querystrings?:null, body?:null|null):Observable<RespuestaBase>{ const url = "{empresa}/aeweb/apikeys/{id}"; return this.API_CALL<RespuestaBase>("DELETE", url, variables, querystrings, body); }
     public POST_AewebApikeysRenovar(variables?:nd_uEmpresaId|null, querystrings?:null, body?:null|null):Observable<RespuestaApikeyElemento>{ const url = "{empresa}/aeweb/apikeys/{id}/renovar"; return this.API_CALL<RespuestaApikeyElemento>("POST", url, variables, querystrings, body); }
+    public GET_RhAsistencias(variables?:nd_uEmpresa|nd_uEmpresaId|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaRHAsistenciasModulo|RespuestaRHAsistenciaElemento>{ const firma = this.ObtenerFirmaDeVariables(variables); let url:string; switch(firma){case "empresa": url = "{empresa}/rh/asistencias"; break; case "empresa-id": url = "{empresa}/rh/asistencias/{id}"; break; default: throw new Error("No fue posible determinar la firma del método: 'GET_RhAsistencias'");}  return this.API_CALL<RespuestaRHAsistenciasModulo|RespuestaRHAsistenciaElemento>("GET", url, variables, querystrings); }
+    public POST_RhAsistenciasQuery(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbQuery|null):Observable<RespuestaRHAsistenciasModulo>{ const url = "{empresa}/rh/asistencias/query"; return this.API_CALL<RespuestaRHAsistenciasModulo>("POST", url, variables, querystrings, body); }
+    public GET_RhAsistenciasDetalles(variables?:nd_uEmpresaId|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaRHDetallesAsistenciaModulo>{ const url = "{empresa}/rh/asistencias/{id}/detalles"; return this.API_CALL<RespuestaRHDetallesAsistenciaModulo>("GET", url, variables, querystrings); }
+    public POST_RhAsistenciadetalles(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbRHDetalleAsistencia|null):Observable<RespuestaBase>{ const url = "{empresa}/rh/asistenciadetalles"; return this.API_CALL<RespuestaBase>("POST", url, variables, querystrings, body); }
+    public GET_RhAsistenciadetalles(variables?:nd_uEmpresaId|null, querystrings?:null):Observable<RespuestaRHDetalleAsistenciaElemento>{ const url = "{empresa}/rh/asistenciadetalles/{id}"; return this.API_CALL<RespuestaRHDetalleAsistenciaElemento>("GET", url, variables, querystrings); }
+    public PATCH_RhAsistenciadetalles(variables?:nd_uEmpresaId|null, querystrings?:null, body?:null|null):Observable<RespuestaBase>{ const url = "{empresa}/rh/asistenciadetalles/{id}"; return this.API_CALL<RespuestaBase>("PATCH", url, variables, querystrings, body); }
     public POST_ExtensionDocumentosporimprimir(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbExtensionDocumentoPorImprimir|null):Observable<RespuestaExtensionDocumentoPorImprimir>{ const url = "{empresa}/extension/documentosporimprimir"; return this.API_CALL<RespuestaExtensionDocumentoPorImprimir>("POST", url, variables, querystrings, body); }
 }

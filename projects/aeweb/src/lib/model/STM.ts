@@ -5,16 +5,13 @@
  * NOTA: Este archivo fue generado por una herramienta automatizada. Por favor, no lo modifique manualmente.
  */
 
+import { FDW } from "./FDW";
+
 /**
  * Información STM.
  */
-export interface STM 
+export interface STM extends FDW
 {
-   /**
-    * ID del elemento
-    */
-   id?:number;
-
    /**
     * Elemento activo (true) o eliminado (false)
     */

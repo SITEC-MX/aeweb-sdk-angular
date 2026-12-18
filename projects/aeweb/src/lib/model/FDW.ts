@@ -13,5 +13,5 @@ export interface FDW
    /**
     * ID del elemento
     */
-   id:number;
+   id?:number;
 }

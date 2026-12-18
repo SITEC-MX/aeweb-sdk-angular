@@ -8,12 +8,10 @@
 import { Fecha } from "./Fecha";
 
 /**
- * Encapsula la información de una autorización para superar el límite de crédito mediante TPV.
+ * Encapsula la información de una autorización para superar el límite de crédito mediante TPV. (sin id, activo ni bloqueado).
  */
 export interface s_AutorizacionLimiteCredito 
 {
-   id:number;
-
    fecha?:string|Fecha;
 
    monto:number;

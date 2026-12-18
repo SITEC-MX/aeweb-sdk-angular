@@ -37,7 +37,11 @@ export interface s_Contacto
 
    direccionfacturacion_id?:number;
 
+   usocfdi_id?:number;
+
    rfc?:string;
+
+   curp?:string;
 
    esquemapreciopredeterminado_id?:number;
 
@@ -55,15 +59,13 @@ export interface s_Contacto
 
    datos_compra_venta?:string;
 
-   riesgo?:string;
+   riesgo?:number;
 
    comentarios_compras_ventas?:string;
 
    comentarios_adicionales?:string;
 
    comentarios_facturacion?:string;
-
-   usocfdi_id?:number;
 
    cuenta_contable?:string;
 
@@ -75,9 +77,9 @@ export interface s_Contacto
 
    regimenfiscal_id?:number;
 
-   ruta_empleado_licencia_conducir?:string;
-
    ultimo_cobro_pago_fecha?:string|Fecha;
 
    ultimo_cobro_pago_monto?:number;
+
+   ruta_empleado_licencia_conducir?:string;
 }

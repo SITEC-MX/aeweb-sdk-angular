@@ -7,10 +7,11 @@
 
 import { STM } from "./STM";
 import { s_Contacto } from "./s_Contacto";
+import { s_ContactoJoin } from "./s_ContactoJoin";
 
 /**
  * Encapsula la información completa de un Contacto.
  */
-export interface Contacto extends STM, s_Contacto
+export interface Contacto extends STM, s_Contacto, s_ContactoJoin
 {
 }

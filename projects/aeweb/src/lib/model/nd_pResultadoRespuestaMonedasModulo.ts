@@ -5,18 +5,13 @@
  * NOTA: Este archivo fue generado por una herramienta automatizada. Por favor, no lo modifique manualmente.
  */
 
-import { Fecha } from "./Fecha";
-export interface ExpedienteContactoInformacion 
+import { Moneda } from "./Moneda";
+import { ResultadoModulo } from "./ResultadoModulo";
+
+export interface nd_pResultadoRespuestaMonedasModulo extends ResultadoModulo
 {
    /**
-    * Nombre del archivo del expediente
+    * Arreglo con los registros del módulo
     */
-   nombre:string;
-
-   /**
-    * Valor del campo adicional
-    */
-   archivo_url:string;
-
-   archivo_fecha:string|Fecha;
+   registros:Moneda[];
 }
