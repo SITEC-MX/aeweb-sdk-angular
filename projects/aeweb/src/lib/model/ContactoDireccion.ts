@@ -12,5 +12,5 @@ import { s_Direccion } from "./s_Direccion";
  */
 export interface ContactoDireccion extends s_Direccion
 {
-   id:number;
+   id?:number;
 }

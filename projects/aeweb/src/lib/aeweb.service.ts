@@ -58,6 +58,7 @@ import { RespuestaDefinicionesExpedienteContactoModulo } from "./model/Respuesta
 import { RespuestaDescargaMasivaElemento } from "./model/RespuestaDescargaMasivaElemento";
 import { RespuestaDescargasMasivasModulo } from "./model/RespuestaDescargasMasivasModulo";
 import { RespuestaDescargasMasivasRangoDisponible } from "./model/RespuestaDescargasMasivasRangoDisponible";
+import { RespuestaDetallesRutaElemento } from "./model/RespuestaDetallesRutaElemento";
 import { RespuestaDireccionesContacto } from "./model/RespuestaDireccionesContacto";
 import { RespuestaDocumentoAleatorio } from "./model/RespuestaDocumentoAleatorio";
 import { RespuestaDocumentoArchivo } from "./model/RespuestaDocumentoArchivo";
@@ -157,8 +158,10 @@ import { RespuestaRutaAsignacionElemento } from "./model/RespuestaRutaAsignacion
 import { RespuestaRutaAsignacionesModulo } from "./model/RespuestaRutaAsignacionesModulo";
 import { RespuestaRutaCobroFormaPagoElemento } from "./model/RespuestaRutaCobroFormaPagoElemento";
 import { RespuestaRutaCobroFormaPagoModulo } from "./model/RespuestaRutaCobroFormaPagoModulo";
+import { RespuestaRutaElemento } from "./model/RespuestaRutaElemento";
 import { RespuestaRutaLugarElemento } from "./model/RespuestaRutaLugarElemento";
 import { RespuestaRutaLugaresModulo } from "./model/RespuestaRutaLugaresModulo";
+import { RespuestaRutasModulo } from "./model/RespuestaRutasModulo";
 import { RespuestaSolicitudDescargaElemento } from "./model/RespuestaSolicitudDescargaElemento";
 import { RespuestaSolicitudesDescargaModulo } from "./model/RespuestaSolicitudesDescargaModulo";
 import { RespuestaTPVAgregarDocumento } from "./model/RespuestaTPVAgregarDocumento";
@@ -215,6 +218,9 @@ import { rbComisionDefinicion } from "./model/rbComisionDefinicion";
 import { rbComisionPeriodo } from "./model/rbComisionPeriodo";
 import { rbConciliacionEstadoCuenta } from "./model/rbConciliacionEstadoCuenta";
 import { rbContacto } from "./model/rbContacto";
+import { rbContactoDireccion } from "./model/rbContactoDireccion";
+import { rbContactoRegion } from "./model/rbContactoRegion";
+import { rbContactoTelefono } from "./model/rbContactoTelefono";
 import { rbCuenta } from "./model/rbCuenta";
 import { rbCuentaBancaria } from "./model/rbCuentaBancaria";
 import { rbDefinicionExpedienteContacto } from "./model/rbDefinicionExpedienteContacto";
@@ -256,6 +262,7 @@ import { rbQuery } from "./model/rbQuery";
 import { rbRHDetalleAsistencia } from "./model/rbRHDetalleAsistencia";
 import { rbRegion } from "./model/rbRegion";
 import { rbRestriccionVenta } from "./model/rbRestriccionVenta";
+import { rbRuta } from "./model/rbRuta";
 import { rbRutaAsignacion } from "./model/rbRutaAsignacion";
 import { rbRutaAsignacionExistente } from "./model/rbRutaAsignacionExistente";
 import { rbRutaCobroFormaPago } from "./model/rbRutaCobroFormaPago";
@@ -555,6 +562,11 @@ export class AEWebService
     public POST_RutaCobroformaspago(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbRutaCobroFormaPago|null):Observable<RespuestaRutaCobroFormaPagoElemento>{ const url = "{empresa}/ruta/cobroformaspago"; return this.API_CALL<RespuestaRutaCobroFormaPagoElemento>("POST", url, variables, querystrings, body); }
     public DELETE_RutaCobroformaspago(variables?:nd_uEmpresaId|null, querystrings?:null, body?:null|null):Observable<RespuestaBase>{ const url = "{empresa}/ruta/cobroformaspago/{id}"; return this.API_CALL<RespuestaBase>("DELETE", url, variables, querystrings, body); }
     public PATCH_RutaCobroformaspago(variables?:nd_uEmpresaId|null, querystrings?:null, body?:rbRutaCobroFormaPago|null):Observable<RespuestaRutaCobroFormaPagoElemento>{ const url = "{empresa}/ruta/cobroformaspago/{id}"; return this.API_CALL<RespuestaRutaCobroFormaPagoElemento>("PATCH", url, variables, querystrings, body); }
+    public GET_RutaRutas(variables?:nd_uEmpresa|nd_uEmpresaId|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaRutasModulo|RespuestaRutaElemento>{ const firma = this.ObtenerFirmaDeVariables(variables); let url:string; switch(firma){case "empresa": url = "{empresa}/ruta/rutas"; break; case "empresa-id": url = "{empresa}/ruta/rutas/{id}"; break; default: throw new Error("No fue posible determinar la firma del método: 'GET_RutaRutas'");}  return this.API_CALL<RespuestaRutasModulo|RespuestaRutaElemento>("GET", url, variables, querystrings); }
+    public POST_RutaRutas(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbRuta|null):Observable<RespuestaRutaElemento>{ const url = "{empresa}/ruta/rutas"; return this.API_CALL<RespuestaRutaElemento>("POST", url, variables, querystrings, body); }
+    public PATCH_RutaRutas(variables?:nd_uEmpresaId|null, querystrings?:null, body?:rbRuta|null):Observable<RespuestaRutaElemento>{ const url = "{empresa}/ruta/rutas/{id}"; return this.API_CALL<RespuestaRutaElemento>("PATCH", url, variables, querystrings, body); }
+    public DELETE_RutaRutas(variables?:nd_uEmpresaId|null, querystrings?:null, body?:null|null):Observable<RespuestaBase>{ const url = "{empresa}/ruta/rutas/{id}"; return this.API_CALL<RespuestaBase>("DELETE", url, variables, querystrings, body); }
+    public GET_RutaRutasDetalles(variables?:nd_uEmpresaId|null, querystrings?:null):Observable<RespuestaDetallesRutaElemento>{ const url = "{empresa}/ruta/rutas/{id}/detalles"; return this.API_CALL<RespuestaDetallesRutaElemento>("GET", url, variables, querystrings); }
     public GET_InventarioCategorias(variables?:nd_uEmpresa|nd_uEmpresaId|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaCategoriasModulo|RespuestaCategoriaElemento>{ const firma = this.ObtenerFirmaDeVariables(variables); let url:string; switch(firma){case "empresa": url = "{empresa}/inventario/categorias"; break; case "empresa-id": url = "{empresa}/inventario/categorias/{id}"; break; default: throw new Error("No fue posible determinar la firma del método: 'GET_InventarioCategorias'");}  return this.API_CALL<RespuestaCategoriasModulo|RespuestaCategoriaElemento>("GET", url, variables, querystrings); }
     public POST_InventarioCategorias(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbCategoria|null):Observable<RespuestaCategoriaElemento>{ const url = "{empresa}/inventario/categorias"; return this.API_CALL<RespuestaCategoriaElemento>("POST", url, variables, querystrings, body); }
     public PATCH_InventarioCategorias(variables?:nd_uEmpresaId|null, querystrings?:null, body?:rbCategoria|null):Observable<RespuestaCategoriaElemento>{ const url = "{empresa}/inventario/categorias/{id}"; return this.API_CALL<RespuestaCategoriaElemento>("PATCH", url, variables, querystrings, body); }
@@ -637,7 +649,6 @@ export class AEWebService
     public PATCH_Contactos(variables?:nd_uEmpresaId|null, querystrings?:null, body?:rbContacto|null):Observable<RespuestaContactoElemento>{ const url = "{empresa}/contactos/{id}"; return this.API_CALL<RespuestaContactoElemento>("PATCH", url, variables, querystrings, body); }
     public DELETE_Contactos(variables?:nd_uEmpresaId|null, querystrings?:null, body?:null|null):Observable<RespuestaBase>{ const url = "{empresa}/contactos/{id}"; return this.API_CALL<RespuestaBase>("DELETE", url, variables, querystrings, body); }
     public POST_ContactosQuery(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbQuery|null):Observable<RespuestaContactosModulo>{ const url = "{empresa}/contactos/query"; return this.API_CALL<RespuestaContactosModulo>("POST", url, variables, querystrings, body); }
-    public POST_ContactoExpediente(variables?:nd_uEmpresa|null, querystrings?:null, body?:null|null):Observable<RespuestaInformacionExpedienteContacto>{ const url = "{empresa}/contacto/expediente"; return this.API_CALL<RespuestaInformacionExpedienteContacto>("POST", url, variables, querystrings, body); }
     public POST_HerramientasDocumentosconpresentacion(variables?:nd_uEmpresa|null, querystrings?:null, body?:rbHerramientaDocumentosConPresentacion|null):Observable<RespuestaHerramientaDocumentosConPresentacion>{ const url = "{empresa}/herramientas/documentosconpresentacion"; return this.API_CALL<RespuestaHerramientaDocumentosConPresentacion>("POST", url, variables, querystrings, body); }
     public GET_HerramientasPrecios(variables?:nd_uEmpresa|null, querystrings?:nd_qGrupopresentacionIdMarcaIdPresentacionId|null):Observable<RespuestaHerramientaPrecios>{ const url = "{empresa}/herramientas/precios"; return this.API_CALL<RespuestaHerramientaPrecios>("GET", url, variables, querystrings); }
     public GET_HerramientasListadeprecios(variables?:nd_uEmpresa|null, querystrings?:nd_qEsquemaprecioIdGrupopresentacionIdMarcaIdPresentacionId|null):Observable<RespuestaHerramientaListaDePrecios>{ const url = "{empresa}/herramientas/listadeprecios"; return this.API_CALL<RespuestaHerramientaListaDePrecios>("GET", url, variables, querystrings); }
@@ -675,10 +686,14 @@ export class AEWebService
     public GET_ContactosClientesAutorizaciones(variables?:nd_uEmpresaId|null, querystrings?:null):Observable<RespuestaClientesAutorizaciones>{ const url = "{empresa}/contactos/clientes/{id}/autorizaciones"; return this.API_CALL<RespuestaClientesAutorizaciones>("GET", url, variables, querystrings); }
     public POST_ContactosClientesAutorizaciones(variables?:nd_uEmpresaId|null, querystrings?:null, body?:rbClienteAutorizarLimite|null):Observable<RespuestaBase>{ const url = "{empresa}/contactos/clientes/{id}/autorizaciones"; return this.API_CALL<RespuestaBase>("POST", url, variables, querystrings, body); }
     public GET_ContactosRegiones(variables?:nd_uEmpresaId|null, querystrings?:null):Observable<RespuestaRegionesContacto>{ const url = "{empresa}/contactos/{id}/regiones"; return this.API_CALL<RespuestaRegionesContacto>("GET", url, variables, querystrings); }
+    public POST_ContactosRegiones(variables?:nd_uEmpresaId|null, querystrings?:null, body?:rbContactoRegion|null):Observable<RespuestaInformacionExpedienteContacto>{ const url = "{empresa}/contactos/{id}/regiones"; return this.API_CALL<RespuestaInformacionExpedienteContacto>("POST", url, variables, querystrings, body); }
     public GET_ContactosTelefonos(variables?:nd_uEmpresaId|null, querystrings?:null):Observable<RespuestaTelefonosContacto>{ const url = "{empresa}/contactos/{id}/telefonos"; return this.API_CALL<RespuestaTelefonosContacto>("GET", url, variables, querystrings); }
+    public POST_ContactosTelefonos(variables?:nd_uEmpresaId|null, querystrings?:null, body?:rbContactoTelefono|null):Observable<RespuestaInformacionExpedienteContacto>{ const url = "{empresa}/contactos/{id}/telefonos"; return this.API_CALL<RespuestaInformacionExpedienteContacto>("POST", url, variables, querystrings, body); }
     public GET_ContactosDirecciones(variables?:nd_uEmpresaId|null, querystrings?:null):Observable<RespuestaDireccionesContacto>{ const url = "{empresa}/contactos/{id}/direcciones"; return this.API_CALL<RespuestaDireccionesContacto>("GET", url, variables, querystrings); }
+    public POST_ContactosDirecciones(variables?:nd_uEmpresaId|null, querystrings?:null, body?:rbContactoDireccion|null):Observable<RespuestaInformacionExpedienteContacto>{ const url = "{empresa}/contactos/{id}/direcciones"; return this.API_CALL<RespuestaInformacionExpedienteContacto>("POST", url, variables, querystrings, body); }
     public GET_ContactosComunicaciones(variables?:nd_uEmpresaId|null, querystrings?:null):Observable<RespuestaComunicacionesContacto>{ const url = "{empresa}/contactos/{id}/comunicaciones"; return this.API_CALL<RespuestaComunicacionesContacto>("GET", url, variables, querystrings); }
     public GET_ContactosExpedientes(variables?:nd_uEmpresaId|null, querystrings?:null):Observable<RespuestaExpedientesContacto>{ const url = "{empresa}/contactos/{id}/expedientes"; return this.API_CALL<RespuestaExpedientesContacto>("GET", url, variables, querystrings); }
+    public POST_ContactosExpedientes(variables?:nd_uEmpresaId|null, querystrings?:null, body?:null|null):Observable<RespuestaInformacionExpedienteContacto>{ const url = "{empresa}/contactos/{id}/expedientes"; return this.API_CALL<RespuestaInformacionExpedienteContacto>("POST", url, variables, querystrings, body); }
     public GET_Cpmx(variables?:nd_uCpEmpresa|null, querystrings?:null):Observable<RespuestaCPs>{ const url = "{empresa}/cpmx/{cp}"; return this.API_CALL<RespuestaCPs>("GET", url, variables, querystrings); }
     public POST_TokenDesbloquear(variables?:nd_uEmpresaId|null, querystrings?:null, body?:null|null):Observable<RespuestaBase>{ const url = "{empresa}/token/{id}/desbloquear"; return this.API_CALL<RespuestaBase>("POST", url, variables, querystrings, body); }
     public GET_AewebApikeys(variables?:nd_uEmpresa|nd_uEmpresaId|null, querystrings?:nd_q_BusquedaCamposBusquedaCamposInicioOrdenamientoCamposRegistros|null):Observable<RespuestaApikeysModulo|RespuestaApikeyElemento>{ const firma = this.ObtenerFirmaDeVariables(variables); let url:string; switch(firma){case "empresa": url = "{empresa}/aeweb/apikeys"; break; case "empresa-id": url = "{empresa}/aeweb/apikeys/{id}"; break; default: throw new Error("No fue posible determinar la firma del método: 'GET_AewebApikeys'");}  return this.API_CALL<RespuestaApikeysModulo|RespuestaApikeyElemento>("GET", url, variables, querystrings); }

@@ -6,12 +6,12 @@
  */
 
 import { RespuestaBase } from "./RespuestaBase";
-import { ContactoDireccion } from "./ContactoDireccion";
+import { ContactoDireccionElemento } from "./ContactoDireccionElemento";
 
 /**
  * Encapsula la información de la respuesta para obtener los teléfonos de un contacto
  */
 export interface RespuestaDireccionesContacto extends RespuestaBase
 {
-   resultado:ContactoDireccion[];
+   resultado:ContactoDireccionElemento[];
 }
