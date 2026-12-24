@@ -14,8 +14,6 @@ export interface s_Telefono
 
    telefono?:string;
 
-   orden?:number;
-
    celular?:boolean;
 
    favorito?:boolean;

@@ -5,6 +5,8 @@
  * NOTA: Este archivo fue generado por una herramienta automatizada. Por favor, no lo modifique manualmente.
  */
 
+import { ContactoTelefono } from "./ContactoTelefono";
 export interface rbContactoTelefono 
 {
+   telefono:ContactoTelefono[];
 }

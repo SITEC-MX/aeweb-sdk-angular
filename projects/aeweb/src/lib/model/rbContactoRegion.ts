@@ -7,4 +7,5 @@
 
 export interface rbContactoRegion 
 {
+   region_id:number[];
 }

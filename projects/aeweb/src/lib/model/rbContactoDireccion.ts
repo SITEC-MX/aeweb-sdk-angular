@@ -5,6 +5,8 @@
  * NOTA: Este archivo fue generado por una herramienta automatizada. Por favor, no lo modifique manualmente.
  */
 
+import { ContactoDireccion } from "./ContactoDireccion";
 export interface rbContactoDireccion 
 {
+   direccion:ContactoDireccion[];
 }

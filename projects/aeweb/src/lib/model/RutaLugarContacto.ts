@@ -16,5 +16,5 @@ export interface RutaLugarContacto
 
    dia?:number;
 
-   contactos?:RutaContacto[];
+   contactos:RutaContacto[];
 }
