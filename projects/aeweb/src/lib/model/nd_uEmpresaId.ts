@@ -13,7 +13,7 @@ export interface nd_uEmpresaId
    empresa?:string;
 
    /**
-    * ID del proceso de inventario
+    * ID del usuario
     */
    id:number;
 }
